@@ -1,0 +1,373 @@
+/* Анимации */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes scroll {
+    0% {
+        transform: translate(-50%, 0);
+        opacity: 0;
+    }
+    40% {
+        opacity: 1;
+    }
+    80% {
+        transform: translate(-50%, 20px);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Классы анимаций */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    animation: ripple 0.6s ease-out;
+}
+
+/* Появление элементов при скролле */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Анимация заполнения прогресс-баров */
+@keyframes fillProgress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.progress-fill {
+    transform-origin: left;
+    animation: fillProgress 1s ease-out;
+}
+
+/* Анимация графиков */
+@keyframes drawChart {
+    from {
+        stroke-dashoffset: 1000;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.chart-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawChart 2s ease-out forwards;
+}
+
+/* Анимация появления карточек */
+.law-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.law-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Задержки для последовательного появления */
+.law-card:nth-child(1) { transition-delay: 0.1s; }
+.law-card:nth-child(2) { transition-delay: 0.2s; }
+.law-card:nth-child(3) { transition-delay: 0.3s; }
+.law-card:nth-child(4) { transition-delay: 0.4s; }
+
+/* Анимация переключения табов */
+.viz-pane {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Анимация слайдера */
+.timeline-slider {
+    transition: all 0.3s ease;
+}
+
+/* Анимация карты */
+.region-path {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.region-path:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* Анимация отправки формы */
+@keyframes submitSuccess {
+    0% {
+        background: var(--primary-blue);
+    }
+    50% {
+        background: var(--accent-green);
+    }
+    100% {
+        background: var(--primary-blue);
+    }
+}
+
+.submit-success {
+    animation: submitSuccess 2s ease;
+}
+
+/* Анимация появления статистики */
+.stat-number {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.8s ease;
+}
+
+.stat-number.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Анимация хлебных крошек */
+.breadcrumb-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.breadcrumb-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-blue);
+    transition: left 0.3s ease;
+}
+
+.breadcrumb-item.active::after {
+    left: 0;
+}
+
+/* Анимация загрузки */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-blue);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+/* Анимация уведомлений */
+@keyframes slideInNotification {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification {
+    animation: slideInNotification 0.5s ease-out;
+}
+
+/* Анимация модального окна */
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content {
+    animation: modalAppear 0.3s ease-out;
+}
+
+/* Анимация счетчиков */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.counter {
+    animation: countUp 0.8s ease-out;
+}
+
+/* Анимация градиентного фона */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-bg {
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+/* Анимация параллакса */
+.parallax-element {
+    transition: transform 0.1s ease;
+}
+
+/* Анимация появления иконок */
+@keyframes iconBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.icon-bounce {
+    animation: iconBounce 2s infinite;
+}
+
+/* Анимация текстового выделения */
+@keyframes textHighlight {
+    0% {
+        background-size: 0% 100%;
+    }
+    100% {
+        background-size: 100% 100%;
+    }
+}
+
+.highlight-text {
+    background: linear-gradient(120deg, var(--primary-blue) 0%, var(--accent-green) 100%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: 0 0;
+    animation: textHighlight 2s ease-out forwards;
+    animation-delay: 1s;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+}

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Закономерность | Платформа моделирования законов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+    <!-- Анимированный фон -->
+    <div class="animated-bg"></div>
+    <div class="page-ornament ornament-left"></div>
+    <div class="page-ornament ornament-right"></div>
+    
+    <!-- Шапка -->
+    <header class="main-header">
+        <nav class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">⚖️</div>
+                <div class="logo-text">
+                    <h1>Закономерность</h1>
+                    <p>Понять. Оценить. Повлиять.</p>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#laws" class="nav-link">Законопроекты</a>
+                <a href="#simulator" class="nav-link">Симулятор</a>
+                <a href="#analytics" class="nav-link">Аналитика</a>
+                <a href="#feedback" class="nav-link">Мнение</a>
+            </div>
+            
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2 class="hero-title">
+                    <span class="title-line">Как новый закон</span>
+                    <span class="title-line">изменит вашу жизнь?</span>
+                </h2>
+                <p class="hero-description">Интерактивная платформа для анализа законодательных инициатив Республики Беларусь</p>
+                <div class="hero-buttons">
+                    <button class="cta-primary" onclick="scrollToSection('laws')">
+                        <span>Исследовать законы</span>
+                        <div class="button-arrow">→</div>
+                    </button>
+                    <button class="cta-secondary" onclick="scrollToSection('simulator')">
+                        Попробовать симулятор
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Лента законопроектов -->
+    <section id="laws" class="laws-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Актуальные законопроекты</h2>
+                <p>Изучайте, анализируйте, участвуйте в обсуждении</p>
+            </div>
+            
+            <div class="laws-filters">
+                <button class="filter-btn active" data-filter="all">Все проекты</button>
+                <button class="filter-btn" data-filter="economy">Экономика</button>
+                <button class="filter-btn" data-filter="social">Социальная сфера</button>
+                <button class="filter-btn" data-filter="ecology">Экология</button>
+                <button class="filter-btn" data-filter="digital">Цифровизация</button>
+            </div>
+            
+            <div class="laws-grid">
+                <!-- Карточка 1 -->
+                <article class="law-card" data-category="economy">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О налоговых льготах для IT-сектора</h3>
+                        <p class="card-description">Продление специального налогового режима для IT-компаний до 2030 года</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+15%</span>
+                                <span class="stat-label">Инвестиции</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-5%</span>
+                                <span class="stat-label">Бюджет</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">+2K</span>
+                                <span class="stat-label">Рабочих мест</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                                <span>65% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="it-tax">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 2 -->
+                <article class="law-card" data-category="social">
+                    <div class="card-badge adopted">Принят</div>
+                    <div class="card-content">
+                        <h3>О поддержке семей с детьми</h3>
+                        <p class="card-description">Расширение программ поддержки молодых семей и увеличение пособий</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+25%</span>
+                                <span class="stat-label">Пособия</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">+3.5%</span>
+                                <span class="stat-label">Бюджет</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">85%</span>
+                                <span class="stat-label">Одобрение</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                                <span>85% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="family-support">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 3 - Экономика -->
+                <article class="law-card" data-category="economy">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О внесении изменений в Налоговый кодекс (зеленая экономика)</h3>
+                        <p class="card-description">Налоговые льготы для предприятий, внедряющих энергосберегающие технологии</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">-30%</span>
+                                <span class="stat-label">Налоги</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">+20%</span>
+                                <span class="stat-label">Эффективность</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">5K</span>
+                                <span class="stat-label">Рабочих мест</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 72%"></div>
+                                <span>72% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="green-economy">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 4 - Экономика -->
+                <article class="law-card" data-category="economy">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О поддержке малого и среднего предпринимательства</h3>
+                        <p class="card-description">Упрощение процедуры регистрации ИП и расширение мер финансовой поддержки</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+40%</span>
+                                <span class="stat-label">Новые ИП</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">+12%</span>
+                                <span class="stat-label">Налоги</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">15K</span>
+                                <span class="stat-label">Рабочих мест</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%"></div>
+                                <span>78% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="sme-support">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 5 - Социальная сфера -->
+                <article class="law-card" data-category="social">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О повышении пенсионного возраста</h3>
+                        <p class="card-description">Постепенное повышение пенсионного возраста с учетом современных демографических тенденций</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+8%</span>
+                                <span class="stat-label">Пенсии</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-5%</span>
+                                <span class="stat-label">Бюджет</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">45%</span>
+                                <span class="stat-label">Одобрение</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                                <span>45% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="pension-age">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 6 - Социальная сфера -->
+                <article class="law-card" data-category="social">
+                    <div class="card-badge adopted">Принят</div>
+                    <div class="card-content">
+                        <h3>О доступности образования для людей с ограниченными возможностями</h3>
+                        <p class="card-description">Гарантии доступности образования и создание инклюзивной образовательной среды</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+50%</span>
+                                <span class="stat-label">Доступность</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">+8%</span>
+                                <span class="stat-label">Бюджет</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">92%</span>
+                                <span class="stat-label">Одобрение</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                                <span>92% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="inclusive-education">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 7 - Экология -->
+                <article class="law-card" data-category="ecology">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О защите окружающей среды и переработке отходов</h3>
+                        <p class="card-description">Обязательная сортировка мусора и развитие системы переработки отходов</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+60%</span>
+                                <span class="stat-label">Переработка</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-35%</span>
+                                <span class="stat-label">Загрязнение</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">3K</span>
+                                <span class="stat-label">Рабочих мест</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 81%"></div>
+                                <span>81% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="waste-recycling">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 8 - Экология -->
+                <article class="law-card" data-category="ecology">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О развитии электротранспорта</h3>
+                        <p class="card-description">Льготы на покупку электромобилей и развитие зарядной инфраструктуры</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+300%</span>
+                                <span class="stat-label">Электромобили</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-25%</span>
+                                <span class="stat-label">Выбросы CO2</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">2.5K</span>
+                                <span class="stat-label">Рабочих мест</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 68%"></div>
+                                <span>68% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="electric-transport">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 9 - Цифровизация -->
+                <article class="law-card" data-category="digital">
+                    <div class="card-badge adopted">Принят</div>
+                    <div class="card-content">
+                        <h3>О цифровизации государственных услуг</h3>
+                        <p class="card-description">Переход всех государственных услуг в электронный формат</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+95%</span>
+                                <span class="stat-label">Услуг онлайн</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-40%</span>
+                                <span class="stat-label">Очереди</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">88%</span>
+                                <span class="stat-label">Одобрение</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                                <span>88% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="digital-services">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 10 - Цифровизация -->
+                <article class="law-card" data-category="digital">
+                    <div class="card-badge in-discussion">На рассмотрении</div>
+                    <div class="card-content">
+                        <h3>О защите персональных данных</h3>
+                        <p class="card-description">Усиление защиты персональных данных граждан в цифровой среде</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <span class="stat-value">+80%</span>
+                                <span class="stat-label">Защита</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-60%</span>
+                                <span class="stat-label">Утечки</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">91%</span>
+                                <span class="stat-label">Одобрение</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 91%"></div>
+                                <span>91% поддержки</span>
+                            </div>
+                            <button class="analyze-btn" data-law="data-protection">
+                                <span>Проанализировать</span>
+                                <div class="btn-arrow">→</div>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Симулятор законов -->
+    <section id="simulator" class="simulator-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Симулятор последствий</h2>
+                <p>Проанализируйте влияние законопроекта на разные аспекты жизни</p>
+            </div>
+            
+            <div class="simulator-container">
+                <div class="law-info-panel">
+                    <div class="law-header">
+                        <h3 id="current-law-title">О налоговых льготах для IT-сектора</h3>
+                        <div class="law-status">Второе чтение</div>
+                    </div>
+                    
+                    <div class="law-description">
+                        <h4>Суть законопроекта</h4>
+                        <p>Продление действия Декрета №8 "О развитии цифровой экономики" до 2030 года с сохранением льготного налогообложения для резидентов ПВТ и IT-компаний.</p>
+                    </div>
+                    
+                    <div class="law-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Инициатор:</span>
+                            <span class="detail-value">Совет Министров РБ</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Дата внесения:</span>
+                            <span class="detail-value">15.01.2024</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Сфера:</span>
+                            <span class="detail-value">Экономика / IT</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="simulator-visualization">
+                    <div class="viz-tabs">
+                        <button class="viz-tab active" data-tab="financial">Финансовый эффект</button>
+                        <button class="viz-tab" data-tab="social">Социальный эффект</button>
+                        <button class="viz-tab" data-tab="economic">Экономический рост</button>
+                    </div>
+                    
+                    <div class="viz-content">
+                        <!-- Финансовый эффект -->
+                        <div class="viz-pane active" id="financial-tab">
+                           <div class="budget-comparison">
+    <div class="comparison-item">
+        <h4>Текущий бюджет</h4>
+        <div class="budget-table">
+            <table>
+                <tr>
+                    <td>Образование</td>
+                    <td class="percentage">26%</td>
+                </tr>
+                <tr>
+                    <td>Здравоохранение</td>
+                    <td class="percentage">21%</td>
+                </tr>
+                <tr>
+                    <td>Инфраструктура</td>
+                    <td class="percentage">14%</td>
+                </tr>
+                <tr>
+                    <td>Соцзащита</td>
+                    <td class="percentage">20%</td>
+                </tr>
+                <tr>
+                    <td>Прочее</td>
+                    <td class="percentage">19%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    <div class="comparison-arrow">→</div>
+    
+    <div class="comparison-item">
+        <h4>С учетом закона</h4>
+        <div class="budget-table">
+            <table>
+                <tr>
+                    <td>Образование</td>
+                    <td class="percentage">24.3%</td>
+                </tr>
+                <tr>
+                    <td>Здравоохранение</td>
+                    <td class="percentage">19.2%</td>
+                </tr>
+                <tr>
+                    <td>Инфраструктура</td>
+                    <td class="percentage">15.7%</td>
+                </tr>
+                <tr>
+                    <td>Соцзащита</td>
+                    <td class="percentage">20.0%</td>
+                </tr>
+                <tr>
+                    <td>Прочее</td>
+                    <td class="percentage">19.0%</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+                        <!-- Социальный эффект -->
+                        <div class="viz-pane" id="social-tab">
+                            <div class="social-groups-viz">
+                                <div class="social-group" data-group="students">
+                                    <div class="group-avatar">🎓</div>
+                                    <div class="group-info">
+                                        <h5>Студенты</h5>
+                                        <p>+300 мест для стажировок</p>
+                                    </div>
+                                    <div class="group-impact positive">+15%</div>
+                                </div>
+                                <div class="social-group" data-group="families">
+                                    <div class="group-avatar">👨‍👩‍👧‍👦</div>
+                                    <div class="group-info">
+                                        <h5>Семьи</h5>
+                                        <p>Рост доходов родителей</p>
+                                    </div>
+                                    <div class="group-impact positive">+8%</div>
+                                </div>
+                                <div class="social-group" data-group="seniors">
+                                    <div class="group-avatar">👵</div>
+                                    <div class="group-info">
+                                        <h5>Пенсионеры</h5>
+                                        <p>Косвенное влияние</p>
+                                    </div>
+                                    <div class="group-impact neutral">±0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-control">
+                        <label>Срок действия закона: <span id="period-display">5 лет</span></label>
+                        <input type="range" id="law-period" min="1" max="10" value="5" class="timeline-slider">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Аналитика и графики -->
+<section id="analytics" class="analytics-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Влияние законов на нашу жизнь</h2>
+            <p>Интерактивная аналитика и визуализация последствий законодательных инициатив</p>
+        </div>
+        
+        <div class="analytics-container">
+          
+
+            <!-- Распределение по категориям - таблица -->
+            <div class="analytics-card category-chart-card">
+                <div class="chart-header">
+                    <h3>Распределение законопроектов по категориям</h3>
+                    <p>Активность законодательных инициатив в разных сферах</p>
+                </div>
+                <div class="category-table-container">
+                    <table class="category-table">
+                        <thead>
+                            <tr>
+                                <th>Категория</th>
+                                <th>Количество</th>
+                                <th>Доля</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Образование</td>
+                                <td>18</td>
+                                <td class="percentage">25%</td>
+                            </tr>
+                            <tr>
+                                <td>Здравоохранение</td>
+                                <td>14</td>
+                                <td class="percentage">20%</td>
+                            </tr>
+                            <tr>
+                                <td>Инфраструктура</td>
+                                <td>11</td>
+                                <td class="percentage">15%</td>
+                            </tr>
+                            <tr>
+                                <td>Соцзащита</td>
+                                <td>13</td>
+                                <td class="percentage">18%</td>
+                            </tr>
+                            <tr>
+                                <td>Прочее</td>
+                                <td>16</td>
+                                <td class="percentage">22%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Топ законопроектов по влиянию -->
+            <div class="analytics-card top-laws-card">
+                <div class="card-header">
+                    <h3>Топ законопроектов по влиянию</h3>
+                    <p>Наиболее значимые инициативы для общества</p>
+                </div>
+                <div class="top-laws-list">
+                    <div class="top-law-item">
+                        <div class="rank-number">1</div>
+                        <div class="law-info">
+                            <h4>О поддержке семей с детьми</h4>
+                            <p>Социальная сфера • 85% поддержки</p>
+                        </div>
+                        <div class="law-impact positive">+25%</div>
+                    </div>
+                    <div class="top-law-item">
+                        <div class="rank-number">2</div>
+                        <div class="law-info">
+                            <h4>О налоговых льготах для IT-сектора</h4>
+                            <p>Экономика • 65% поддержки</p>
+                        </div>
+                        <div class="law-impact positive">+15%</div>
+                    </div>
+                    <div class="top-law-item">
+                        <div class="rank-number">3</div>
+                        <div class="law-info">
+                            <h4>О защите персональных данных</h4>
+                            <p>Цифровизация • 91% поддержки</p>
+                        </div>
+                        <div class="law-impact positive">+80%</div>
+                    </div>
+                    <div class="top-law-item">
+                        <div class="rank-number">4</div>
+                        <div class="law-info">
+                            <h4>О доступности образования</h4>
+                            <p>Социальная сфера • 92% поддержки</p>
+                        </div>
+                        <div class="law-impact positive">+50%</div>
+                    </div>
+                    <div class="top-law-item">
+                        <div class="rank-number">5</div>
+                        <div class="law-info">
+                            <h4>О развитии электротранспорта</h4>
+                            <p>Экология • 68% поддержки</p>
+                        </div>
+                        <div class="law-impact positive">-25% CO2</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Система обратной связи -->
+<section id="feedback" class="feedback-section">
+    <div class="container">
+        <div class="feedback-container">
+            <div class="feedback-form">
+                <h3>Ваше мнение важно</h3>
+                <p>Оставьте обратную связь по текущему законопроекту</p>
+                
+                <form id="law-feedback-form">
+                    <div class="form-group">
+                        <label>Как закон повлияет на вас?</label>
+                        <div class="impact-options">
+                            <label class="option-card">
+                                <input type="radio" name="impact" value="positive">
+                                <div class="option-content">
+                                    <div class="option-icon">👍</div>
+                                    <span>Положительно</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="impact" value="neutral">
+                                <div class="option-content">
+                                    <div class="option-icon">🤝</div>
+                                    <span>Нейтрально</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="impact" value="negative">
+                                <div class="option-content">
+                                    <div class="option-icon">👎</div>
+                                    <span>Отрицательно</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-comment">Ваши предложения и замечания:</label>
+                        <textarea id="user-comment" placeholder="Опишите ваши мысли по этому законопроекту..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-feedback">
+                        <span>Отправить обратную связь</span>
+                        <div class="submit-arrow">→</div>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="feedback-stats">
+                <h4>Статистика по законопроекту</h4>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="positive-count">1,254</div>
+                        <div class="stat-label">Положительных отзывов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="neutral-count">543</div>
+                        <div class="stat-label">Нейтральных отзывов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="negative-count">87</div>
+                        <div class="stat-label">Отрицательных отзывов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Подвал -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="logo-icon">⚖️</div>
+                    <div class="logo-text">
+                        <h3>Закономерность</h3>
+                        <p>Платформа общественного обсуждения</p>
+                    </div>
+                </div>
+                <p>Официальная система для анализа законодательных инициатив Республики Беларусь</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>Палата представителей Национального собрания РБ</p>
+                <p>Официальный портал: house.gov.by</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Закономерность. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="main.js"></script>
+    <script src="law-simulator.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>
